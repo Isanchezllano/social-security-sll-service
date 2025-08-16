@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Worker</title>
+</head>
+<body>
+    <h1>Add Worker</h1>
+    <form action="/workers" method="post">
+        <label for="name">Name*: </label>
+        <input type="text" name="name" id="name" required><br>
+
+        <label for="cc">CC*: </label>
+        <input type="number" name="cc" id="cc" required><br>
+
+        <label for="address">Address*: </label>
+        <input type="text" name="address" id="address" required><br>
+
+        <label for="phone">Phone*: </label>
+        <input type="text" name="phone" id="phone" required><br>
+
+        <label for="eps_name">EPS Name*: </label>
+        <input type="text" name="eps_name" id="eps_name" required><br>
+
+        <label for="eps_affiliation_date">EPS Affiliation Date: </label>
+        <input type="date" name="eps_affiliation_date" id="eps_affiliation_date"><br>
+
+        <label for="eps_end_date">EPS End Date: </label>
+        <input type="date" name="eps_end_date" id="eps_end_date"><br>
+
+        <label for="pension_name">Pension Name*: </label>
+        <input type="text" name="pension_name" id="pension_name" required><br>
+
+        <label for="ccf_name">CCF Name: </label>
+        <input type="text" name="ccf_name" id="ccf_name" value="COMFENALCO"><br>
+
+        <label for="ccf_affiliation_date">CCF Affiliation Date: </label>
+        <input type="date" name="ccf_affiliation_date" id="ccf_affiliation_date"><br>
+
+        <label for="ccf_end_date">CCF End Date: </label>
+        <input type="date" name="ccf_end_date" id="ccf_end_date"><br>
+
+        <label for="arl_name">ARL Name: </label>
+        <input type="text" name="arl_name" id="arl_name" value="POSITIVA"><br>
+
+        <label for="arl_affiliation_date">ARL Affiliation Date: </label>
+        <input type="date" name="arl_affiliation_date" id="arl_affiliation_date"><br>
+
+        <label for="arl_end_date">ARL End Date: </label>
+        <input type="date" name="arl_end_date" id="arl_end_date"><br>
+
+        <button type="submit">Add Worker</button>
+    </form>
+</body>
+</html>
