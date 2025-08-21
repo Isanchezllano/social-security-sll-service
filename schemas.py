@@ -24,6 +24,8 @@ class WorkerBase(BaseModel):
     arl_affiliation_date: Optional[date] = None
     arl_end_date: Optional[date] = None
 
+    class Config:
+        from_attributes = True
 
 class WorkerCreate(WorkerBase):
     """Modelo para crear trabajadores (sin ID)."""
@@ -35,4 +37,4 @@ class WorkerResponse(WorkerBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
