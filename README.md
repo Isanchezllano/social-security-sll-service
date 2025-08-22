@@ -7,7 +7,7 @@ The system manages:
 - Retirement dates for EPS, CCF and ARL.  
 - Monthly payment processing.  
 
-The application is built with a **MySQL database** as its primary data store.
+The application is built using **FastAPI** and a **MySQL database** as its primary data store.
 
 ---
 
