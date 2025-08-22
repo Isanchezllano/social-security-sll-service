@@ -24,8 +24,6 @@ class WorkerBase(BaseModel):
     arl_affiliation_date: Optional[date] = Field(None, description="Date when worker was affiliated to ARL (format: YYYY-MM-DD)")
     arl_end_date: Optional[date] = Field(None, description="Date when worker ended ARL affiliation (format: YYYY-MM-DD)")
 
-    class Config:
-        from_attributes = True
 
 class WorkerCreate(WorkerBase):
     """Modelo para crear trabajadores (sin ID)."""
