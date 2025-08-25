@@ -22,6 +22,9 @@ def get_db():
     finally:
         db.close()
 
+@app.get("/", response_class=HTMLResponse)
+def welcome(request: Request):
+    return templates.TemplateResponse("welcome.html", {"request": request})
 
 @app.get("/add-worker", response_class=HTMLResponse)
 def add_worker_form(request: Request):
