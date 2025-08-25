@@ -1,7 +1,8 @@
 from fastapi import FastAPI, Depends, Form
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from fastapi.requests import Request
+from fastapi import Request
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from typing import Optional
 from datetime import date
@@ -10,7 +11,9 @@ import models, database, crud, schemas
 models.Base.metadata.create_all(bind=database.engine)
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
+
 
 def get_db():
     db = database.SessionLocal()
@@ -27,23 +30,24 @@ def welcome(request: Request):
 def add_worker_form(request: Request):
     return templates.TemplateResponse("add_worker.html", {"request": request})
 
+
 @app.post("/workers", response_model=schemas.WorkerResponse)
 def create_worker_form(
-    name: str = Form(...),
-    cc: int = Form(...),
-    address: str = Form(...),
-    phone: str = Form(...),
-    eps_name: str = Form(...),
-    eps_affiliation_date: Optional[date] = Form(None),
-    eps_end_date: Optional[date] = Form(None),
-    pension_name: str = Form(...),
-    ccf_name: str = Form("COMFENALCO"),
-    ccf_affiliation_date: Optional[date] = Form(None),
-    ccf_end_date: Optional[date] = Form(None),
-    arl_name: str = Form("POSITIVA"),
-    arl_affiliation_date: Optional[date] = Form(None),
-    arl_end_date: Optional[date] = Form(None),
-    db: Session = Depends(get_db)
+        name: str = Form(...),
+        cc: int = Form(...),
+        address: str = Form(...),
+        phone: str = Form(...),
+        eps_name: str = Form(...),
+        eps_affiliation_date: Optional[date] = Form(None),
+        eps_end_date: Optional[date] = Form(None),
+        pension_name: str = Form(...),
+        ccf_name: str = Form("COMFENALCO"),
+        ccf_affiliation_date: Optional[date] = Form(None),
+        ccf_end_date: Optional[date] = Form(None),
+        arl_name: str = Form("POSITIVA"),
+        arl_affiliation_date: Optional[date] = Form(None),
+        arl_end_date: Optional[date] = Form(None),
+        db: Session = Depends(get_db)
 ):
     worker_in = schemas.WorkerCreate(
         name=name,
@@ -62,6 +66,7 @@ def create_worker_form(
         arl_end_date=arl_end_date
     )
     return crud.create_worker(db, worker_in)
+
 
 @app.get("/workers", response_model=list[schemas.WorkerResponse])
 def read_workers(db: Session = Depends(get_db)):
