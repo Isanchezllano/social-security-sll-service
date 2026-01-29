@@ -1,4 +1,4 @@
-from datetime import date
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 import models
 import schemas
@@ -8,6 +8,10 @@ from sqlalchemy import or_
 
 def get_workers(db: Session):
     return db.query(models.Worker).all()
+
+
+def get_worker_by_cc(db: Session, cc: int):
+    return db.query(models.Worker).filter(models.Worker.cc == cc).first()
 
 
 def create_worker(db: Session, worker: schemas.WorkerCreate):
@@ -27,10 +31,18 @@ def create_worker(db: Session, worker: schemas.WorkerCreate):
         arl_affiliation_date=worker.arl_affiliation_date,
         arl_end_date=worker.arl_end_date
     )
+
+    if db_worker.cc > 999999999999999:
+        raise HTTPException(status_code=400, detail="CC must be less than 15 characters")
+
+    if get_worker_by_cc(db, db_worker.cc) is not None:
+        raise HTTPException(status_code=400, detail="CC already exists")
+
     db.add(db_worker)
     db.commit()
     db.refresh(db_worker)
     return db_worker
+
 
 def get_active_workers_by_affiliation(db: Session, affiliation_col, end_col, year: int, month: int):
     start, end = month_range(year, month)
@@ -46,6 +58,7 @@ def get_active_workers_by_affiliation(db: Session, affiliation_col, end_col, yea
         )
         .all()
     )
+
 
 def get_active_workers_eps(db: Session, year: int, month: int):
     return get_active_workers_by_affiliation(
