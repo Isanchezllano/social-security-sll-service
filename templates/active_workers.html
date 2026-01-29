@@ -13,19 +13,11 @@
       Active <span class="accent">workers</span>
     </h1>
     <p class="subtitle">
-      Search EPS, ARL, or CCF by month and year
+      Search active workers by month and year
     </p>
 
     <!-- FORMULARIO -->
     <form class="form" method="get" action="/workers/active">
-      <div class="field">
-        <label for="affiliation">Type</label>
-        <select id="affiliation" name="affiliation" required>
-          <option value="eps">EPS</option>
-          <option value="arl">ARL</option>
-          <option value="ccf">CCF</option>
-        </select>
-      </div>
 
       <div class="field">
         <label for="year">Year</label>
@@ -58,40 +50,89 @@
     </form>
 
     <!-- RESULTADOS -->
-    {% if workers %}
-    <p class="filter-info">
-      Filter by
-      {% if affiliation == "eps" %}
-        <strong>EPS</strong>
-      {% elif affiliation == "arl" %}
-        <strong>ARL</strong>
-      {% elif affiliation == "ccf" %}
-        <strong>CCF</strong>
-    {% endif %}
-    </p>
+    {% if year and month %}
 
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>CC</th>
-          <th>EPS</th>
-          <th>PENSION</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for w in workers %}
-        <tr>
-          <td>{{ w.name }}</td>
-          <td>{{ w.cc }}</td>
-          <td>{{ w.eps_name }}</td>
-          <td>{{ w.pension_name }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    {% elif affiliation %}
-      <p class="empty">There are no active workers for this period</p>
+      <!-- EPS -->
+      <h2 class="table-title">Active workers by EPS</h2>
+      {% if workers_eps %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>CC</th>
+            <th>EPS</th>
+            <th>PENSION</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in workers_eps %}
+          <tr>
+            <td>{{ w.name }}</td>
+            <td>{{ w.cc }}</td>
+            <td>{{ w.eps_name }}</td>
+            <td>{{ w.pension_name }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">No active workers for EPS in this period</p>
+      {% endif %}
+
+      <!-- ARL -->
+      <h2 class="table-title">Active workers by ARL</h2>
+      {% if workers_arl %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>CC</th>
+            <th>ARL</th>
+            <th>PENSION</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in workers_arl %}
+          <tr>
+            <td>{{ w.name }}</td>
+            <td>{{ w.cc }}</td>
+            <td>{{ w.arl_name }}</td>
+            <td>{{ w.pension_name }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">No active workers for ARL in this period</p>
+      {% endif %}
+
+      <!-- CCF -->
+      <h2 class="table-title">Active workers by CCF</h2>
+      {% if workers_ccf %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>CC</th>
+            <th>CCF</th>
+            <th>PENSION</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in workers_ccf %}
+          <tr>
+            <td>{{ w.name }}</td>
+            <td>{{ w.cc }}</td>
+            <td>{{ w.ccf_name }}</td>
+            <td>{{ w.pension_name }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">No active workers for CCF in this period</p>
+      {% endif %}
+
     {% endif %}
 
   </section>

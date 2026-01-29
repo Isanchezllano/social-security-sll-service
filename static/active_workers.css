@@ -107,3 +107,10 @@ tbody td {
   padding: .6rem;
   border-bottom: 1px solid rgba(255,255,255,.05);
 }
+.table-title {
+  margin-top: 2rem;
+}
+
+table {
+  margin-bottom: 1.5rem;
+}
