@@ -81,23 +81,33 @@ def read_workers_page(
         }
     )
 
-@app.get("/workers/active/{affiliation}", response_class=HTMLResponse)
-def active_workers(request: Request,
-    affiliation: str,
-    year: int,
-    month: int,
+@app.get("/workers/active/", response_class=HTMLResponse)
+def active_workers(
+    request: Request,
+    affiliation: Optional[str] = None,
+    year: Optional[int] = None,
+    month: Optional[int] = None,
     db: Session = Depends(get_db)
 ):
-    if affiliation == "eps":
-        workers = crud.get_active_workers_eps(db, year, month)
-    elif affiliation == "arl":
-        workers = crud.get_active_workers_arl(db, year, month)
-    elif affiliation == "ccf":
-        workers = crud.get_active_workers_ccf(db, year, month)
-    else:
-        raise HTTPException(status_code=400, detail="Invalid affiliation")
+    workers = None
+
+    if affiliation and year and month:
+        if affiliation == "eps":
+            workers = crud.get_active_workers_eps(db, year, month)
+        elif affiliation == "arl":
+            workers = crud.get_active_workers_arl(db, year, month)
+        elif affiliation == "ccf":
+            workers = crud.get_active_workers_ccf(db, year, month)
+        else:
+            raise HTTPException(status_code=400, detail="Invalid affiliation")
 
     return templates.TemplateResponse(
         "active_workers.html",
-        {"request": request, "workers": workers}
+        {
+            "request": request,
+            "workers": workers,
+            "affiliation": affiliation,
+            "year": year,
+            "month": month,
+        }
     )

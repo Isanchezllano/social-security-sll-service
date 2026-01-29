@@ -16,10 +16,11 @@
       Consulta por EPS, ARL o CCF según mes y año
     </p>
 
-    <form class="form" method="get" action="" id="filter-form">
+    <!-- FORMULARIO -->
+    <form class="form" method="get" action="/workers/active">
       <div class="field">
         <label for="affiliation">Tipo</label>
-        <select id="affiliation" required>
+        <select id="affiliation" name="affiliation" required>
           <option value="eps">EPS</option>
           <option value="arl">ARL</option>
           <option value="ccf">CCF</option>
@@ -28,12 +29,27 @@
 
       <div class="field">
         <label for="year">Año</label>
-        <input type="number" id="year" name="year" required min="1900">
+        <input
+          type="number"
+          id="year"
+          name="year"
+          required
+          min="1900"
+          value="{{ year or '' }}"
+        >
       </div>
 
       <div class="field">
         <label for="month">Mes</label>
-        <input type="number" id="month" name="month" required min="1" max="12">
+        <input
+          type="number"
+          id="month"
+          name="month"
+          required
+          min="1"
+          max="12"
+          value="{{ month or '' }}"
+        >
       </div>
 
       <button type="submit" class="btn-primary">
@@ -41,6 +57,7 @@
       </button>
     </form>
 
+    <!-- RESULTADOS -->
     {% if workers %}
     <table>
       <thead>
@@ -60,21 +77,12 @@
         {% endfor %}
       </tbody>
     </table>
+    {% elif affiliation %}
+      <p class="empty">No hay trabajadores activos para este período.</p>
     {% endif %}
 
   </section>
 </main>
-
-<script>
-  const form = document.getElementById("filter-form");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const type = document.getElementById("affiliation").value;
-    const year = document.getElementById("year").value;
-    const month = document.getElementById("month").value;
-    window.location.href = `/workers/active/${type}?year=${year}&month=${month}`;
-  });
-</script>
 
 </body>
 </html>
