@@ -1,6 +1,9 @@
+from datetime import date
 from sqlalchemy.orm import Session
 import models
 import schemas
+from utils.dates import month_range
+from sqlalchemy import or_
 
 
 def get_workers(db: Session):
@@ -28,3 +31,47 @@ def create_worker(db: Session, worker: schemas.WorkerCreate):
     db.commit()
     db.refresh(db_worker)
     return db_worker
+
+def get_active_workers_by_affiliation(db: Session, affiliation_col, end_col, year: int, month: int):
+    start, end = month_range(year, month)
+
+    return (
+        db.query(models.Worker)
+        .filter(
+            affiliation_col < end,
+            or_(
+                end_col.is_(None),
+                end_col >= start
+            )
+        )
+        .all()
+    )
+
+def get_active_workers_eps(db: Session, year: int, month: int):
+    return get_active_workers_by_affiliation(
+        db,
+        models.Worker.eps_affiliation_date,
+        models.Worker.eps_end_date,
+        year,
+        month
+    )
+
+
+def get_active_workers_arl(db: Session, year: int, month: int):
+    return get_active_workers_by_affiliation(
+        db,
+        models.Worker.arl_affiliation_date,
+        models.Worker.arl_end_date,
+        year,
+        month
+    )
+
+
+def get_active_workers_ccf(db: Session, year: int, month: int):
+    return get_active_workers_by_affiliation(
+        db,
+        models.Worker.ccf_affiliation_date,
+        models.Worker.ccf_end_date,
+        year,
+        month
+    )

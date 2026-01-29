@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends, Form
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from fastapi import Request
+from fastapi import Request, HTTPException
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from typing import Optional
@@ -79,4 +79,25 @@ def read_workers_page(
             "request": request,
             "workers": workers
         }
+    )
+
+@app.get("/workers/active/{affiliation}", response_class=HTMLResponse)
+def active_workers(request: Request,
+    affiliation: str,
+    year: int,
+    month: int,
+    db: Session = Depends(get_db)
+):
+    if affiliation == "eps":
+        workers = crud.get_active_workers_eps(db, year, month)
+    elif affiliation == "arl":
+        workers = crud.get_active_workers_arl(db, year, month)
+    elif affiliation == "ccf":
+        workers = crud.get_active_workers_ccf(db, year, month)
+    else:
+        raise HTTPException(status_code=400, detail="Invalid affiliation")
+
+    return templates.TemplateResponse(
+        "active_workers.html",
+        {"request": request, "workers": workers}
     )

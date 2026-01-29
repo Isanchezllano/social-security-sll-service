@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabajadores activos</title>
+  <link rel="stylesheet" href="/static/active_workers.css">
+</head>
+<body>
+
+<main class="container">
+  <section class="card">
+    <h1>
+      Workers <span class="accent">activos</span>
+    </h1>
+    <p class="subtitle">
+      Consulta por EPS, ARL o CCF según mes y año
+    </p>
+
+    <form class="form" method="get" action="" id="filter-form">
+      <div class="field">
+        <label for="affiliation">Tipo</label>
+        <select id="affiliation" required>
+          <option value="eps">EPS</option>
+          <option value="arl">ARL</option>
+          <option value="ccf">CCF</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="year">Año</label>
+        <input type="number" id="year" name="year" required min="1900">
+      </div>
+
+      <div class="field">
+        <label for="month">Mes</label>
+        <input type="number" id="month" name="month" required min="1" max="12">
+      </div>
+
+      <button type="submit" class="btn-primary">
+        Consultar
+      </button>
+    </form>
+
+    {% if workers %}
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Cédula</th>
+          <th>Teléfono</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for w in workers %}
+        <tr>
+          <td>{{ w.name }}</td>
+          <td>{{ w.cc }}</td>
+          <td>{{ w.phone }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById("filter-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const type = document.getElementById("affiliation").value;
+    const year = document.getElementById("year").value;
+    const month = document.getElementById("month").value;
+    window.location.href = `/workers/active/${type}?year=${year}&month=${month}`;
+  });
+</script>
+
+</body>
+</html>
