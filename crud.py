@@ -15,6 +15,10 @@ def get_worker_by_cc(db: Session, cc: int):
 
 
 def create_worker(db: Session, worker: schemas.WorkerCreate):
+
+    if get_worker_by_cc(db, worker.cc) is not None:
+        raise HTTPException(status_code=400, detail="CC already exists") #I should be validate by the schema not here
+
     db_worker = models.Worker(
         name=worker.name,
         cc=worker.cc,
@@ -31,12 +35,6 @@ def create_worker(db: Session, worker: schemas.WorkerCreate):
         arl_affiliation_date=worker.arl_affiliation_date,
         arl_end_date=worker.arl_end_date
     )
-
-    if db_worker.cc > 999999999999999:
-        raise HTTPException(status_code=400, detail="CC must be less than 15 characters")
-
-    if get_worker_by_cc(db, db_worker.cc) is not None:
-        raise HTTPException(status_code=400, detail="CC already exists")
 
     db.add(db_worker)
     db.commit()

@@ -49,6 +49,10 @@ def create_worker_form(request: Request,
         arl_end_date: Optional[date] = Form(None),
         db: Session = Depends(get_db)
 ):
+
+    if cc > 999999999999999:
+        raise HTTPException(status_code=400, detail="CC must be less than 15 characters")
+
     worker_in = schemas.WorkerCreate(
         name=name,
         cc=cc,
