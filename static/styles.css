@@ -67,3 +67,19 @@ button {
 button:hover {
     background-color: #1f5f87;
 }
+
+.btn-primary {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: #3b82f6; /* azul */
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}

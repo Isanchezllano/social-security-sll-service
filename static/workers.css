@@ -1,0 +1,117 @@
+/* ============================
+   Reset básico
+   ============================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================
+   Estilos generales
+   ============================ */
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+                 sans-serif;
+    background-color: #f8f9fb;
+    color: #2c2c2c;
+    padding: 2rem;
+    line-height: 1.4;
+}
+
+/* ============================
+   Título
+   ============================ */
+
+h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* ============================
+   Tabla
+   ============================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================
+   Encabezados (fondo azul claro)
+   ============================ */
+
+th {
+    background-color: #dbeafe; /* azul claro */
+    color: #1f2937;            /* texto oscuro */
+    text-align: left;
+    padding: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-bottom: 1px solid #bfdbfe;
+    white-space: nowrap;
+}
+
+/* ============================
+   Celdas
+   ============================ */
+
+td {
+    padding: 0.65rem;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: top;
+}
+
+/* ============================
+   Hover de filas
+   ============================ */
+
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ============================
+   Estados especiales
+   ============================ */
+
+td:empty {
+    color: #9ca3af;
+}
+
+/* ============================
+   Texto alternativo
+   ============================ */
+
+p {
+    margin-top: 1rem;
+    color: #6b7280;
+}
+
+/* ============================
+   Responsive básico
+   ============================ */
+
+@media (max-width: 1200px) {
+    body {
+        padding: 1rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+
+    th,
+    td {
+        padding: 0.5rem;
+    }
+}
