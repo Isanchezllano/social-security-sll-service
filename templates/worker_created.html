@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Created</title>
+    <link rel="stylesheet" href="/static/worker_created.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="success-title">Worker Created Successfully!</h1>
+        <div class="worker-info">
+            <p><strong>Name:</strong> {{ worker.name }}</p>
+            <p><strong>CC:</strong> {{ worker.cc }}</p>
+            <p><strong>Pension:</strong> {{ worker.pension_name }}</p>
+            <p><strong>EPS:</strong> {{ worker.eps_name }}</p>
+        </div>
+        <div class="links">
+            <a class="btn" href="/add-worker">Create Another Worker</a>
+            <a class="btn" href="/workers">Go to Worker List</a>
+        </div>
+    </div>
+</body>
+</html>

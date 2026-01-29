@@ -31,8 +31,8 @@ def add_worker_form(request: Request):
     return templates.TemplateResponse("add_worker.html", {"request": request})
 
 
-@app.post("/create/workers", response_model=schemas.WorkerResponse)
-def create_worker_form(
+@app.post("/workers", response_class=HTMLResponse)
+def create_worker_form(request: Request,
         name: str = Form(...),
         cc: int = Form(...),
         address: str = Form(...),
@@ -65,7 +65,12 @@ def create_worker_form(
         arl_affiliation_date=arl_affiliation_date,
         arl_end_date=arl_end_date
     )
-    return crud.create_worker(db, worker_in)
+    worker = crud.create_worker(db, worker_in)
+
+    return templates.TemplateResponse(
+        "worker_created.html",
+        {"request": request, "worker": worker}
+    )
 
 @app.get("/workers", response_class=HTMLResponse)
 def read_workers_page(

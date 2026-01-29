@@ -1,0 +1,49 @@
+/* Contenedor principal */
+.container {
+    max-width: 600px;
+    margin: 2em auto;
+    padding: 1.5em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+/* Título de éxito */
+.success-title {
+    color: #0ea5e9; /* mismo estilo que messages en active workers */
+    font-size: 1.8em;
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+/* Información del worker */
+.worker-info p {
+    font-size: 1.1em;
+    margin: 0.5em 0;
+}
+
+/* Botones / enlaces */
+.links {
+    margin-top: 1.5em;
+    text-align: center;
+}
+
+.links .btn {
+    display: inline-block;
+    margin: 0.5em;
+    padding: 0.6em 1.2em;
+    background-color: #2196F3; /* mismo color que en active workers */
+    color: #000000;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.links .btn:hover {
+    background-color: #1976D2;
+}
+
+body {
+    background-color: #0B1C34;
+}
+
