@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Trabajadores activos</title>
+  <title>Active workers</title>
   <link rel="stylesheet" href="/static/active_workers.css">
 </head>
 <body>
@@ -10,16 +10,16 @@
 <main class="container">
   <section class="card">
     <h1>
-      Workers <span class="accent">activos</span>
+      Active <span class="accent">workers</span>
     </h1>
     <p class="subtitle">
-      Consulta por EPS, ARL o CCF según mes y año
+      Search EPS, ARL, or CCF by month and year
     </p>
 
     <!-- FORMULARIO -->
     <form class="form" method="get" action="/workers/active">
       <div class="field">
-        <label for="affiliation">Tipo</label>
+        <label for="affiliation">Type</label>
         <select id="affiliation" name="affiliation" required>
           <option value="eps">EPS</option>
           <option value="arl">ARL</option>
@@ -28,7 +28,7 @@
       </div>
 
       <div class="field">
-        <label for="year">Año</label>
+        <label for="year">Year</label>
         <input
           type="number"
           id="year"
@@ -40,7 +40,7 @@
       </div>
 
       <div class="field">
-        <label for="month">Mes</label>
+        <label for="month">Month</label>
         <input
           type="number"
           id="month"
@@ -53,7 +53,7 @@
       </div>
 
       <button type="submit" class="btn-primary">
-        Consultar
+        Search
       </button>
     </form>
 
@@ -62,9 +62,10 @@
     <table>
       <thead>
         <tr>
-          <th>Nombre</th>
-          <th>Cédula</th>
-          <th>Teléfono</th>
+          <th>Name</th>
+          <th>CC</th>
+          <th>EPS</th>
+          <th>PENSION</th>
         </tr>
       </thead>
       <tbody>
@@ -72,13 +73,14 @@
         <tr>
           <td>{{ w.name }}</td>
           <td>{{ w.cc }}</td>
-          <td>{{ w.phone }}</td>
+          <td>{{ w.eps_name }}</td>
+          <td>{{ w.pension_name }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
     {% elif affiliation %}
-      <p class="empty">No hay trabajadores activos para este período.</p>
+      <p class="empty">There is not active workers for this period</p>
     {% endif %}
 
   </section>
