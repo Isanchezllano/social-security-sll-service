@@ -51,7 +51,7 @@ def create_worker_form(request: Request,
 ):
 
     if cc > 999999999999999:
-        raise HTTPException(status_code=400, detail="CC must be less than 15 characters")
+        raise HTTPException(status_code=400, detail="CC must be less than 15 characters") #This should be validated in schemas
 
     worker_in = schemas.WorkerCreate(
         name=name,

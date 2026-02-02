@@ -3,35 +3,35 @@
 <head>
     <link rel="stylesheet" href="{{ url_for('static', path='workers.css') }}">
     <meta charset="UTF-8">
-    <title>Trabajadores</title>
+    <title>Workers</title>
 </head>
 <body>
 
-<h1>Listado de Trabajadores</h1>
+<h1>Workers List</h1>
 
 {% if workers %}
 <table>
     <thead>
         <tr>
             <th>ID</th>
-            <th>Nombre</th>
-            <th>Cédula</th>
-            <th>Dirección</th>
-            <th>Teléfono</th>
+            <th>Name</th>
+            <th>CC</th>
+            <th>Address</th>
+            <th>Phone</th>
 
             <th>EPS</th>
-            <th>EPS Afiliación</th>
-            <th>EPS Retiro</th>
+            <th>EPS Date Affiliation</th>
+            <th>EPS End Date</th>
 
-            <th>Pensión</th>
+            <th>Pension</th>
 
             <th>CCF</th>
-            <th>CCF Afiliación</th>
-            <th>CCF Retiro</th>
+            <th>CCF Date Affiliation</th>
+            <th>CCF End Date</th>
 
             <th>ARL</th>
-            <th>ARL Afiliación</th>
-            <th>ARL Retiro</th>
+            <th>ARL Date Affiliation</th>
+            <th>ARL End Date</th>
         </tr>
     </thead>
     <tbody>
@@ -61,7 +61,7 @@
     </tbody>
 </table>
 {% else %}
-<p>No hay trabajadores registrados.</p>
+<p>There is no workers register</p>
 {% endif %}
 
 </body>
