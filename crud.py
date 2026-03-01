@@ -9,14 +9,14 @@ from sqlalchemy import or_
 def get_workers(db: Session):
     return db.query(models.Worker).all()
 
-
+#This does not have any endpoint yet.
 def get_worker_by_cc(db: Session, cc: int):
     return db.query(models.Worker).filter(models.Worker.cc == cc).first()
 
 
 def create_worker(db: Session, worker: schemas.WorkerCreate):
     if get_worker_by_cc(db, worker.cc) is not None:
-        raise HTTPException(status_code=400, detail="CC already exists")  # I should be validate by the schema not here
+        raise HTTPException(status_code=400, detail="CC already exists")
 
     db_worker = models.Worker(
         name=worker.name,

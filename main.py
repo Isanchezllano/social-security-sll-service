@@ -77,7 +77,7 @@ def create_worker_form(request: Request,
     )
 
 @app.get("/workers", response_class=HTMLResponse)
-def read_workers_page(
+def list_all_workers(
     request: Request,
     db: Session = Depends(get_db)
 ):
