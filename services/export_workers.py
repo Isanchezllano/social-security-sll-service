@@ -10,8 +10,6 @@ def export_active_workers_to_excel(workers_by_type: dict):
                 "Worker ID": w.id,
                 "Name": w.name,
                 "CC": w.cc,
-                "Address": w.address,
-                "Phone Number": w.phone,
 
                 "Affiliation Type": affiliation_type,
 
