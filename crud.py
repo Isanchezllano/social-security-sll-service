@@ -1,10 +1,9 @@
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import or_
+from utils.dates import month_range
 import models
 import schemas
-from utils.dates import month_range
-from sqlalchemy import or_
-
 
 def get_workers(db: Session):
     return db.query(models.Worker).all()

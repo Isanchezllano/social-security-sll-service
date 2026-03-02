@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Depends, Form
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from fastapi import Request, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from typing import Optional
 from datetime import date
 import models, database, crud, schemas
+from services import get_active_workers_to_export, export_workers
 
 models.Base.metadata.create_all(bind=database.engine)
 
@@ -116,4 +117,30 @@ def active_workers(
             "workers_arl": workers_arl,
             "workers_ccf": workers_ccf,
         }
+    )
+
+@app.get("/workers/active/export")
+def export_active_workers(
+    year: int,
+    month: int,
+    db: Session = Depends(get_db)
+):
+    workers_data = get_active_workers_to_export.get_active_workers_all(db, year, month)
+
+    if not any(workers_data.values()):
+        raise HTTPException(
+            status_code=404,
+            detail="No active workers found for the selected period"
+        )
+
+    excel_file = export_workers.export_active_workers_to_excel(workers_data)
+
+    return StreamingResponse(
+        excel_file,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={
+            "Content-Disposition": (
+                f"attachment; filename=active_workers_{year}_{month}.xlsx"
+            )
+        },
     )
