@@ -4,8 +4,8 @@ services:
     container_name: mysql_server
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: miguel
-      MYSQL_DATABASE: testdb
+      MYSQL_ROOT_PASSWORD: generica
+      MYSQL_DATABASE: devdb
       MYSQL_USER: dev
       MYSQL_PASSWORD: password
     ports:
