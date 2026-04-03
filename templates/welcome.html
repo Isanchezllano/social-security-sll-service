@@ -9,129 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --muted: #94a3b8;
-      --text: #e5e7eb;
-      --accent: #38bdf8;
-    }
-
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
-                   Cantarell, "Helvetica Neue", Arial, "Noto Sans",
-                   "Apple Color Emoji", "Segoe UI Emoji";
-      background:
-        radial-gradient(1200px 800px at 80% -10%, rgba(56,189,248,.15), transparent 60%),
-        radial-gradient(900px 600px at -10% 110%, rgba(99,102,241,.12), transparent 60%),
-        var(--bg);
-      color: var(--text);
-    }
-
-    .container {
-      display: grid;
-      place-items: center;
-      height: 100%;
-      padding: 2rem;
-    }
-
-    .card {
-      width: min(900px, 92vw);
-      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 24px;
-      padding: 3rem clamp(1.25rem, 4vw, 3rem);
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      backdrop-filter: blur(6px);
-    }
-
-    h1 {
-      margin: 0 0 .5rem 0;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    h1 .accent {
-      color: var(--accent);
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .actions {
-      margin-top: 2rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 0.75rem 1.6rem;
-      border-radius: 999px;
-
-      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-      color: #0f172a;
-
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-
-      box-shadow: 0 8px 20px rgba(56,189,248,.35);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(56,189,248,.45);
-    }
-
-    .footer {
-      margin-top: 2.5rem;
-      display: flex;
-      gap: .75rem;
-      align-items: center;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .badge {
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 999px;
-      padding: .25rem .6rem;
-      font-size: .8rem;
-      color: var(--text);
-      background: rgba(255,255,255,.03);
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-      }
-      body {
-        background: var(--bg);
-      }
-      .card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-      }
-    }
-  </style>
+  <!-- ✅ CSS externo -->
+  <link rel="stylesheet" href="/static/welcome.css">
 </head>
 
 <body>
@@ -146,20 +25,12 @@
       </h2>
 
       <div class="actions">
-        <a href="/add-worker" class="btn-primary">
-          Create Worker
-        </a>
-        <a href="/workers" class="btn-primary">
-          List all workers
-         </a>
-        <a href="/workers/active/" class="btn-primary">
-          List active workers
-         </a>
-        <a href="/workers/edit" class="btn-primary">
-          Edit Worker
-        </a>
-
-        </div>
+        <a href="/add-worker" class="btn-primary">Create Worker</a>
+        <a href="/workers" class="btn-primary">List all workers</a>
+        <a href="/workers/active/" class="btn-primary">List active workers</a>
+        <a href="/workers/edit" class="btn-primary">Edit Worker</a>
+        <a href="/workers/cc" class="btn-primary">Get One Worker</a>
+      </div>
 
       <div class="footer" aria-hidden="true">
         <span class="badge">API Ready</span>

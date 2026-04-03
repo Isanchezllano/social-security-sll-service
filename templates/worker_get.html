@@ -43,6 +43,13 @@
         <p><strong>Name:</strong> {{ worker.arl_name }}</p>
         <p><strong>Affiliation:</strong> {{ worker.arl_affiliation_date }}</p>
         <p><strong>End:</strong> {{ worker.arl_end_date }}</p>
+
+        <!-- 🚀 BOTÓN EDITAR -->
+        <div class="actions">
+            <a href="/workers/edit?worker_cc={{ worker.cc }}" class="btn-edit">
+                Edit Worker
+            </a>
+        </div>
     </div>
     {% endif %}
 
