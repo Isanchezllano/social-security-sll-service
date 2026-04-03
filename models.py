@@ -17,7 +17,7 @@ class Worker(Base):
 
     pension_name = Column(String(255), nullable=False)
 
-    ccf_name = Column(String(255), nullable=False, default="COMFENALCO")
+    ccf_name = Column(String(255), nullable=False)
     ccf_affiliation_date = Column(Date, nullable=True)
     ccf_end_date = Column(Date, nullable=True)
 

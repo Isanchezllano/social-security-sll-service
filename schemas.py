@@ -16,7 +16,7 @@ class WorkerBase(BaseModel):
 
     pension_name: str = Field(..., max_length=255, description="Worker's pension name. Maximum length: 255 characters")
 
-    ccf_name: str = Field(default="COMFENALCO", max_length=255, description="Worker's CCF name. Default: 'COMFENALCO'")
+    ccf_name: str = Field(max_length=255, description="Worker's CCF name. Maximum length: 255 characters")
     ccf_affiliation_date: Optional[date] = Field(None, description="Date when worker was affiliated to CCF (format: YYYY-MM-DD)")
     ccf_end_date: Optional[date] = Field(None, description="Date when worker ended CCF affiliation (format: YYYY-MM-DD)")
 

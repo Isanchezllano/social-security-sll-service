@@ -194,3 +194,22 @@ def edit_worker_form(
             "worker": worker
         }
     )
+
+@app.get("/worker/cc", response_class=HTMLResponse)
+def get_one_worker(
+    request: Request,
+    worker_cc: Optional[int] = None, db: Session = Depends(get_db)
+):
+    worker = None
+    if worker_cc:
+        worker = crud.get_worker_by_cc(db, worker_cc)
+        if not worker:
+            raise HTTPException(status_code=404, detail="Worker not found")
+
+    return templates.TemplateResponse(
+        "worker_get.html",
+        {
+            "request": request,
+            "worker": worker
+        }
+    )

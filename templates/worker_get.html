@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Get Worker</title>
+    <link rel="stylesheet" href="/static/worker_get.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Search Worker by CC</h2>
+
+    <!-- 🔍 Formulario de búsqueda -->
+    <form method="get" action="/worker/cc" class="search-box">
+        <input type="number" name="worker_cc" placeholder="Enter Worker CC" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- 📋 Resultado -->
+    {% if worker %}
+    <div class="result">
+        <h3>Worker Information</h3>
+
+        <p><strong>Name:</strong> {{ worker.name }}</p>
+        <p><strong>CC:</strong> {{ worker.cc }}</p>
+        <p><strong>Address:</strong> {{ worker.address }}</p>
+        <p><strong>Phone:</strong> {{ worker.phone }}</p>
+
+        <h4>EPS</h4>
+        <p><strong>Name:</strong> {{ worker.eps_name }}</p>
+        <p><strong>Affiliation:</strong> {{ worker.eps_affiliation_date }}</p>
+        <p><strong>End:</strong> {{ worker.eps_end_date }}</p>
+
+        <h4>Pension</h4>
+        <p><strong>Name:</strong> {{ worker.pension_name }}</p>
+
+        <h4>CCF</h4>
+        <p><strong>Name:</strong> {{ worker.ccf_name }}</p>
+        <p><strong>Affiliation:</strong> {{ worker.ccf_affiliation_date }}</p>
+        <p><strong>End:</strong> {{ worker.ccf_end_date }}</p>
+
+        <h4>ARL</h4>
+        <p><strong>Name:</strong> {{ worker.arl_name }}</p>
+        <p><strong>Affiliation:</strong> {{ worker.arl_affiliation_date }}</p>
+        <p><strong>End:</strong> {{ worker.arl_end_date }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
