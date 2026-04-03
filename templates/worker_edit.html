@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Worker</title>
+    <link rel="stylesheet" href="/static/worker_edit.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Worker</h2>
+
+    <!-- 🔍 Buscar Worker -->
+    <div class="search-box">
+        <input type="text" id="search_cc" placeholder="Enter Worker CC">
+        <button onclick="searchWorker()">Load Worker</button>
+    </div>
+
+    <!-- 📝 Formulario -->
+    <form id="updateForm" style="{{ 'block' if worker else 'none' }};">
+
+        <input type="hidden" id="worker_cc" value="{{ worker.cc if worker else '' }}">
+
+        <label>Name</label>
+        <input type="text" id="name" value="{{ worker.name if worker else '' }}">
+
+        <label>CC</label>
+        <input type="text" id="cc" value="{{ worker.cc if worker else '' }}" disabled>
+
+        <label>Address</label>
+        <input type="text" id="address" value="{{ worker.address if worker else '' }}">
+
+        <label>Phone</label>
+        <input type="text" id="phone" value="{{ worker.phone if worker else '' }}">
+
+        <h3>EPS</h3>
+        <input type="text" id="eps_name" value="{{ worker.eps_name if worker else '' }}">
+        <input type="date" id="eps_affiliation_date"
+               value="{{ worker.eps_affiliation_date.strftime('%Y-%m-%d') if worker and worker.eps_affiliation_date else '' }}">
+        <input type="date" id="eps_end_date"
+               value="{{ worker.eps_end_date.strftime('%Y-%m-%d') if worker and worker.eps_end_date else '' }}">
+
+        <h3>Pension</h3>
+        <input type="text" id="pension_name" value="{{ worker.pension_name if worker else '' }}">
+
+        <h3>CCF</h3>
+        <input type="text" id="ccf_name" value="{{ worker.ccf_name if worker else '' }}">
+        <input type="date" id="ccf_affiliation_date"
+               value="{{ worker.ccf_affiliation_date.strftime('%Y-%m-%d') if worker and worker.ccf_affiliation_date else '' }}">
+        <input type="date" id="ccf_end_date"
+               value="{{ worker.ccf_end_date.strftime('%Y-%m-%d') if worker and worker.ccf_end_date else '' }}">
+
+        <h3>ARL</h3>
+        <input type="text" id="arl_name" value="{{ worker.arl_name if worker else '' }}">
+        <input type="date" id="arl_affiliation_date"
+               value="{{ worker.arl_affiliation_date.strftime('%Y-%m-%d') if worker and worker.arl_affiliation_date else '' }}">
+        <input type="date" id="arl_end_date"
+               value="{{ worker.arl_end_date.strftime('%Y-%m-%d') if worker and worker.arl_end_date else '' }}">
+
+        <button type="submit">Update Worker</button>
+    </form>
+</div>
+
+<script>
+
+// 🔍 Redirige al endpoint con query param
+function searchWorker() {
+    const cc = document.getElementById("search_cc").value;
+
+    if (!cc) {
+        alert("Please enter a CC");
+        return;
+    }
+
+    window.location.href = `/workers/edit?worker_cc=${cc}`;
+}
+
+
+// 🚀 Precargar CC si viene en la URL
+window.onload = () => {
+    const params = new URLSearchParams(window.location.search);
+    const cc = params.get("worker_cc");
+
+    if (cc) {
+        document.getElementById("search_cc").value = cc;
+    }
+};
+
+
+// 🚀 Update Worker (PUT)
+document.getElementById("updateForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const worker_cc = document.getElementById("worker_cc").value;
+
+    const data = {
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        phone: document.getElementById("phone").value,
+        eps_name: document.getElementById("eps_name").value,
+        eps_affiliation_date: document.getElementById("eps_affiliation_date").value || null,
+        eps_end_date: document.getElementById("eps_end_date").value || null,
+        pension_name: document.getElementById("pension_name").value,
+        ccf_name: document.getElementById("ccf_name").value,
+        ccf_affiliation_date: document.getElementById("ccf_affiliation_date").value || null,
+        ccf_end_date: document.getElementById("ccf_end_date").value || null,
+        arl_name: document.getElementById("arl_name").value,
+        arl_affiliation_date: document.getElementById("arl_affiliation_date").value || null,
+        arl_end_date: document.getElementById("arl_end_date").value || null
+    };
+
+    const response = await fetch(`/workers/update/?worker_cc=${worker_cc}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const html = await response.text();
+    document.open();
+    document.write(html);
+    document.close();
+});
+
+</script>
+
+</body>
+</html>

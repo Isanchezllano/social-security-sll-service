@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from typing import Optional
 from datetime import date
 import models, database, crud, schemas
+from schemas import WorkerResponse
 from services import get_active_workers_to_export, export_workers
 
 models.Base.metadata.create_all(bind=database.engine)
@@ -143,4 +144,53 @@ def export_active_workers(
                 f"attachment; filename=active_workers_{year}_{month}.xlsx"
             )
         },
+    )
+
+@app.put("/workers/update/", response_class=HTMLResponse, response_model=WorkerResponse)
+def update_worker(
+    request: Request,
+    worker_cc: int,
+    worker_date: schemas.WorkerUpdate,
+    db: Session = Depends(get_db)
+):
+    worker = crud.get_worker_by_cc(db, worker_cc)
+    if not worker:
+        raise HTTPException(status_code=404, detail="Worker not found")
+
+    update_fields = worker_date.model_dump(exclude_unset=True)
+
+    if not update_fields:
+        raise HTTPException(status_code=404, detail="Not fields provided to update")
+
+    for field, value in update_fields.items():
+        setattr(worker, field, value)
+
+    db.commit()
+    db.refresh(worker)
+
+    return templates.TemplateResponse(
+        "worker_created.html",
+        {"request": request, "worker": worker}
+    )
+
+@app.get("/workers/edit", response_class=HTMLResponse)
+def edit_worker_form(
+    request: Request,
+    worker_cc: Optional[int] = None,
+    db: Session = Depends(get_db)
+):
+    worker = None
+
+    if worker_cc:
+        worker = crud.get_worker_by_cc(db, worker_cc)
+
+        if not worker:
+            raise HTTPException(status_code=404, detail="Worker not found")
+
+    return templates.TemplateResponse(
+        "worker_edit.html",
+        {
+            "request": request,
+            "worker": worker
+        }
     )

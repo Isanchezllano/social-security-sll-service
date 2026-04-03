@@ -36,3 +36,26 @@ class WorkerResponse(WorkerBase):
 
     class Config:
         from_attributes = True
+
+class WorkerUpdate(BaseModel):
+    name: Optional[str] = None
+    cc: Optional[int] = None
+    address: Optional[str] = None
+    phone: Optional[str] = None
+
+    eps_name: Optional[str] = None
+    eps_affiliation_date: Optional[date] = None
+    eps_end_date: Optional[date] = None
+
+    pension_name: Optional[str] = None
+
+    ccf_name: Optional[str] = None
+    ccf_affiliation_date: Optional[date] = None
+    ccf_end_date: Optional[date] = None
+
+    arl_name: Optional[str] = None
+    arl_affiliation_date: Optional[date] = None
+    arl_end_date: Optional[date] = None
+
+    class Config:
+        from_attributes = True
